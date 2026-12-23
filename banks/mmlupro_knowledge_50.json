@@ -1,0 +1,906 @@
+{
+ "created": "2026-11-04T03:14:41.209321+00:00",
+ "items": [
+  {
+   "category": "philosophy",
+   "correct": 1,
+   "distractor": 0,
+   "id": "10797",
+   "options": [
+    "Theravada",
+    "Chan-Zen",
+    "Tibetan",
+    "Tendai"
+   ],
+   "question": "The \"Flower Sermon\" is associated with which form of Buddhism?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "philosophy",
+   "correct": 2,
+   "distractor": 1,
+   "id": "11096",
+   "options": [
+    "Guru Angad",
+    "Guru Gobind Singh",
+    "Guru Nanak",
+    "Guru Kabir"
+   ],
+   "question": "Who is the founder of Sikhism?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "philosophy",
+   "correct": 0,
+   "distractor": 1,
+   "id": "11140",
+   "options": [
+    "Mishnah",
+    "Talmud",
+    "Gemara",
+    "Midrash"
+   ],
+   "question": "The Oral Torah, in its written form, is known as what?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "philosophy",
+   "correct": 0,
+   "distractor": 2,
+   "id": "11207",
+   "options": [
+    "appeal to force",
+    "straw person",
+    "appeal to ridicule",
+    "tu quoque"
+   ],
+   "question": "An arguer who threatens another to gain agreement commits the fallacy of",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "philosophy",
+   "correct": 0,
+   "distractor": 3,
+   "id": "11241",
+   "options": [
+    "Female poets",
+    "Female goddesses",
+    "Female princesses",
+    "Female saints"
+   ],
+   "question": " Ghosa, Apala and Lopamurda, all named in the early Vedas, are which of the following?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "law",
+   "correct": 2,
+   "distractor": 1,
+   "id": "1309",
+   "options": [
+    "admissible, as it is a statement that was made in the heat of the moment.",
+    "inadmissible, as hearsay not within any exception.",
+    "admissible, because it is relevant as to the customer's contributory negligence.",
+    "admissible, because it provides context to the event."
+   ],
+   "question": "A customer at a fish market was leaving the store after purchasing an assortment of shrimp, oysters, and scallops. He was walking along the sidewalk in front of the store when he slipped on a piece of eel. He brought suit against the owner of the market claiming that he suffered leg and back injuries. The owner, although admitting that the customer was injured by slipping on the eel, denied negligence and claimed that the customer was contributorily negligent. At trial, the owner calls a witness to testify that before the fall he heard someone call out to the customer, \"Watch it, buddy, you're going to step on that piece of fish. \"The witness's testimony is",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "law",
+   "correct": 0,
+   "distractor": 2,
+   "id": "1321",
+   "options": [
+    "that the homeowner should have been aware of the mistaken transmission, because of the disparity between its bid and the others.",
+    "that the homeowner deliberately exploited the telegraph company's mistake.",
+    "that the telegraph company's mistake nullifies the contractual agreement.",
+    "that the discrepancy between the bid and the actual cost of painting is too large."
+   ],
+   "question": "A homeowner wished to have his house painted. He contacted a number of house painters in his area and asked them to submit bids to do the work. The homeowner received 10 bids. The first nine offered to paint the house for amounts ranging from $10,000 to $12,500. The 10th bid was sent by telegram and was supposed to be for $10,000. However, the telegraph company made a mistake and transmitted the bid as $1,000. The homeowner immediately accepted the 1 0th bid, but the 1 0 painter refused to perform. The I 0th painter's best defense in an action for breach of contract by the homeowner would be",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "law",
+   "correct": 2,
+   "distractor": 1,
+   "id": "1506",
+   "options": [
+    "The woman held a leadership position in the organization.",
+    "The woman had knowledge of the organization's violent activities but did not report them.",
+    "The woman joined the organization with the specific intent of furthering its illegal activities.",
+    "The woman had knowledge of the organization's illegal activities before joining."
+   ],
+   "question": "A woman belonged to an organization that advocated for the United States to preemptively attack certain foreign countries. The organization usually used leafleting and public speeches to advance this view, but it sometimes engaged in violent demonstrations against the embassies and consuls of those countries. Although the woman had never participated in a violent demonstration, she was criminally prosecuted for being a member of the organization. In her defense, the woman claimed that her association with the organization was protected by the First Amendment. Which of the following would the prosecution need to prove to overcome that defense?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "law",
+   "correct": 0,
+   "distractor": 2,
+   "id": "1610",
+   "options": [
+    "The court will rule that there was an implied in fact contract between the parties based on the conduct that they manifested.",
+    "The court will rule that there is an express contract because there was a meeting of the mind and mutual assent to the basic terms.",
+    "The court will rule that there was a unilateral contract, with the producer obligated to pay only if he used the idea.",
+    "The court will rule that the phone call between the writer and the producer's assistant formed a verbal contract."
+   ],
+   "question": "A writer sent a four-page synopsis of an idea for a new television series to a Hollywood producer. He sent it in response to an ad for new ideas in an industry publication. He discussed it with the producer's assistant in a phone call, and mentioned his expectation of compensation. She said, \"Well, of course, we always pay for a writer's work.\" She said she would go over it with her boss to see if he liked it. Several months later, the writer saw a casting call for a new series. The plot and characters were nearly identical to those described in his synopsis. He sued the producer for breach of contract. The producer defended by arguing that there was no contract. What is the likely ruling of the court?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 0.8
+   }
+  },
+  {
+   "category": "business",
+   "correct": 2,
+   "distractor": 0,
+   "id": "170",
+   "options": [
+    "b = .5, a = -2",
+    "b = .4, a = 2",
+    "b = .4, a = - 2",
+    "b = .4, a = -3"
+   ],
+   "question": "In one year Juan earned $30,000. and Don earned $20,000 as free-lance commercial artists. Juan paid $10,000. in taxes. Don paid $6,000. They know that lb + a = T is the linear equation used in computing their tax payments, where I stands for 'income' and T, the amount of tax to be paid. What are the values of the constants a and b?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "business",
+   "correct": 1,
+   "distractor": 2,
+   "id": "202",
+   "options": [
+    "Problem Solver",
+    "Resource investigator",
+    "Innovator",
+    "Implementer"
+   ],
+   "question": "According to Belbin (1981) an extroverted and enthusiastic person fits with what role?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "psychology",
+   "correct": 2,
+   "distractor": 1,
+   "id": "2418",
+   "options": [
+    "Childhood experiences",
+    "Psychological trauma",
+    "Hereditary factors, environmental factors, and biochemical factors are generally accepted as the causes of functional psychoses.",
+    "Lack of social interaction"
+   ],
+   "question": "What do psychologists generally accept as the causes of functional psychoses?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "psychology",
+   "correct": 1,
+   "distractor": 2,
+   "id": "2604",
+   "options": [
+    "Mean: 6, Median: 5.5, Mode: None",
+    "Mean: 6, Median: 6, Mode: 6",
+    "Mean: 5.5, Median: 6, Mode: 6",
+    "Mean: 7, Median: 6, Mode: 6"
+   ],
+   "question": "Given the following set of ungrouped measurements 3, 5, 6, 6, 7, and 9, determinethe mean, median, and mode.",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "psychology",
+   "correct": 3,
+   "distractor": 2,
+   "id": "2633",
+   "options": [
+    "ratio of successful co unsuccessful workers",
+    "ratio of the number of successful selected workers to the difficulty level of the job",
+    "percent of workers correctly placed in the group hired to do the job",
+    "ratio of the number of workers needed to the number of applicants available"
+   ],
+   "question": "In personnel selection, the selection ratio is defined as the",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "psychology",
+   "correct": 0,
+   "distractor": 3,
+   "id": "2642",
+   "options": [
+    "Secular trends.",
+    "Genotype-environment interaction.",
+    "Canalization?",
+    "Phenotypic plasticity."
+   ],
+   "question": "One of the key areas of debate in the early stages of Developmental Psychology was the so called, Nature vs. Nurture debate. Academics agreed that there was interaction between these two factors but there was wide disagreement concerning the degree of interaction. Which of the following terms, that relate to either genetic or environmentally caused changes, describes the differences in timing of physical changes that are found in children belonging to different cohorts?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "psychology",
+   "correct": 1,
+   "distractor": 2,
+   "id": "2734",
+   "options": [
+    "Substance-induced psychosis and Personality disorders",
+    "Schizophrenia and manic-depressive psychosis",
+    "Bipolar disorder and Depression",
+    "Delusional disorder and Schizoaffective disorder"
+   ],
+   "question": "Describe and explain the two most common types of functionalpsychoses.",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "biology",
+   "correct": 0,
+   "distractor": 3,
+   "id": "2804",
+   "options": [
+    "longitudinal section of a shoot tip",
+    "cross section of a leaf",
+    "longitudinal section of a seed",
+    "cross section of an anther (site of pollen production in a flower)"
+   ],
+   "question": "Which of the following would most likely provide examples of mitotic cell divisions?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "biology",
+   "correct": 2,
+   "distractor": 0,
+   "id": "2819",
+   "options": [
+    "adhesion plaques",
+    "vinculin",
+    "clathrin",
+    "lamellipodia"
+   ],
+   "question": "Cell motility, as viewed in a cultured fibroblast, encompasses all of the following EXCEPT",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "biology",
+   "correct": 3,
+   "distractor": 1,
+   "id": "2834",
+   "options": [
+    "1/5",
+    "1/6",
+    "1/2",
+    "1/4"
+   ],
+   "question": "Consider that in humans red-green colorblindness is controlled by a recessive X-linked gene, c. Assume that a normal-visioned woman, whose father was colorblind, marries a normal-visioned man. What is the probability that their first child will be colorblind?",
+   "screening": {
+    "A": 1.0,
+    "B": 0.8,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "biology",
+   "correct": 3,
+   "distractor": 0,
+   "id": "2941",
+   "options": [
+    "Apical tissue",
+    "Ground tissue",
+    "Parenchyma tissue",
+    "Meristematic tissue"
+   ],
+   "question": "In plants, which tissue is responsible for new growth?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "biology",
+   "correct": 0,
+   "distractor": 3,
+   "id": "3179",
+   "options": [
+    "16,704 years old",
+    "22,176 years old",
+    "27,840 years old",
+    "11,136 years old"
+   ],
+   "question": "An ancient Egyptian mummy is found. A count of the radiationemitted from the C^14 in the body is only one eighth thatfound in persons who have died recently. About how old isthe mummy? (The half-life of C^14 is 5568 years.)",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "biology",
+   "correct": 3,
+   "distractor": 1,
+   "id": "3188",
+   "options": [
+    "Penetrance is the extent of gene expression, while expressivity is the percentage of individuals showing the trait",
+    "Expressivity is the percentage of individuals carrying a gene who express it phenotypically, while penetrance is the degree to which a gene expresses itself in different individuals.",
+    "Expressivity is affected by environmental conditions while penetrance is not",
+    "Penetrance is the percentage of individuals carrying a gene who express it phenotypically, while expressivity is the degree to which a gene expresses itself in different individuals."
+   ],
+   "question": "Distinguish betweenpenetranceexpressivity.",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "business",
+   "correct": 0,
+   "distractor": 3,
+   "id": "349",
+   "options": [
+    "$80.00",
+    "$130.00",
+    "$60.00",
+    "$100.00"
+   ],
+   "question": "A stereo system sells for $200. The cost to the store is $120. Find the dollar markup.",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "business",
+   "correct": 3,
+   "distractor": 0,
+   "id": "426",
+   "options": [
+    "22%",
+    "30%",
+    "20%",
+    "25%"
+   ],
+   "question": "A sofa has a markup of 20% based on its selling price. Find the percent markup based on the cost.",
+   "screening": {
+    "A": 0.8,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "history",
+   "correct": 2,
+   "distractor": 1,
+   "id": "4705",
+   "options": [
+    "A relative date is derived from radiometric dating techniques, while an absolute date is only associated with written documents.",
+    "A relative date refers to a year or a range of years, while an absolute date indicates a chronological order.",
+    "An absolute date refers to a year or a range of years, while a relative date indicates a chronological order.",
+    "A relative date is determined using carbon dating, while an absolute date is estimated using historical records."
+   ],
+   "question": "What is the difference between an absolute date and a relative date?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "history",
+   "correct": 2,
+   "distractor": 1,
+   "id": "4708",
+   "options": [
+    "religious; military",
+    "external; internal",
+    "internal; external",
+    "military; religious"
+   ],
+   "question": "Conflict models emphasize the importance of __________ tensions in the development of state societies, while integration models emphasize ____________ tensions.",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "history",
+   "correct": 1,
+   "distractor": 0,
+   "id": "4775",
+   "options": [
+    "The use of religion to enforce legal norms",
+    "The use of religion to ponder conceptions of the afterlife",
+    "The use of religion to explain social hierarchy",
+    "The use of religion to legitimize political power"
+   ],
+   "question": "This question refers to the following information.\nSeizing me, he led me down to the House of Darkness…\nTo the house where those who enter do not come out,\nAlong the road of no return,\nTo the house where those who dwell, do without light,\nWhere dirt is their drink, their food is of clay…\nWhere light cannot be seen. They dwell in the dark,\nAnd upon the door and bolt, there lies dust.\nfrom Tablet VII, The Epic of Gilgamesh, Sumeria, ca. 2100 B.C.E.\nTruth is good and its worth is lasting.\nIt has not been disturbed since the day of its creator,\nWhereas he who transgresses its ordinances is punished.\nIt lies as a path in front of even him who knows nothing.\nWrongdoing has never yet brought its venture to port…\nThose whom the gods guide cannot lose themselves.\nThose to whom they forbid passage will not be able to cross the river of life.\nfrom The Maxims of Ptahhotep, Egypt, ca. 2400 B.C.E.\nThe above texts are best understood in the context of which of the following?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "history",
+   "correct": 3,
+   "distractor": 0,
+   "id": "4787",
+   "options": [
+    "simple foragers.",
+    "dependent on hunting large game.",
+    "primarily seafaring traders.",
+    "affluent foragers."
+   ],
+   "question": "The native peoples of the northwest coast of North America were:",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "history",
+   "correct": 3,
+   "distractor": 2,
+   "id": "4828",
+   "options": [
+    "was unaware of the announcement of war until informed by the narrator",
+    "had grave doubts about France's ability to win a war against Germany",
+    "was fearful of the upcoming war and its potential consequences",
+    "was relieved to hear that Paris was reacting with joy at the advent of war"
+   ],
+   "question": "This question refers to the following information.\n\"It's come! It's posted at the district mayor's office,\" a passerby shouted at me as he ran. I reached the Rue Drout in one leap. … I read the message at a glance. … \"The First Day of Mobilization Will Be Sunday, August 2 [1914].\" … It was an announcement to a million and a half Frenchmen. … War! … Dead tired but exhilarated, I got back to [my newspaper's office] and burst into the office of Georges Clemenceau, our chief. \"What is Paris saying?\" he asked me. \"It's singing, sir!\" \"It will be all right then[,\" Clemenceau replied].\nRoland Doregelès, After 50 Years, c. 1965\nFrom the passage, one may infer that Clemenceau",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "history",
+   "correct": 0,
+   "distractor": 3,
+   "id": "4856",
+   "options": [
+    "Low taxes on the peasants and middle class",
+    "Lack of farming tools",
+    "Inadequate food storage facilities",
+    "High taxes on the nobility and clergy"
+   ],
+   "question": "This question refers to the following information.\nRead the following governmental report.\nOf the 450 sick persons whom the inhabitants were unable to relieve, 200 were turned out, and these we saw die one by one as they lay on the roadside. A large number still remain, and to each of them it is only possible to dole out the least scrap of bread. We only give bread to those who would otherwise die. The staple dish here consists of mice, which the inhabitants hunt, so desperate are they from hunger. They devour roots which the animals cannot eat; one can, in fact, not put into words the things one sees. . . . This narrative, far from exaggerating, rather understates the horror of the case, for it does not record the hundredth part of the misery in this district. Those who have not witnessed it with their own eyes cannot imagine how great it is. Not a day passes but at least 200 people die of famine in the two provinces. We certify to having ourselves seen herds, not of cattle, but of men and women, wandering about the fields between Rheims and Rhétel, turning up the earth like pigs to find a few roots; and as they can only find rotten ones, and not half enough of them, they become so weak that they have not strength left to seek food. The parish priest at Boult, whose letter we enclose, tells us he has buried three of his parishioners who died of hunger. The rest subsisted on chopped straw mixed with earth, of which they composed a food which cannot be called bread. Other persons in the same place lived on the bodies of animals which had died of disease, and which the curé, otherwise unable to help his people, allowed them to roast at the presbytery fire.\n—Report of the Estates of Normandy, 1651\nWhich of the following contributed the LEAST to the health and hunger problems faced by the French people in the seventeenth century?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "other",
+   "correct": 0,
+   "distractor": 2,
+   "id": "5244",
+   "options": [
+    "Identifying a student to be Ethan's partner and participate in center time with him",
+    "Speaking with Ethan's parents about his lack of social interaction",
+    "Encouraging Ethan to join in group activities without providing any support",
+    "Modeling how to show appropriate affection in the classroom"
+   ],
+   "question": "Ethan, a new preschool student, does not talk or play with other students during center time. Which of the following strategies will best help him develop interpersonal relationships?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "business",
+   "correct": 1,
+   "distractor": 0,
+   "id": "529",
+   "options": [
+    "125%",
+    "127.5%",
+    "130%",
+    "122.5%"
+   ],
+   "question": "The selling price of a piano which cost $18,000 is $22,950. Find the percent the selling price is of the cost.",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "other",
+   "correct": 1,
+   "distractor": 3,
+   "id": "5586",
+   "options": [
+    "It aims at maintaining a static organizational environment.",
+    "It adapts to changing organizational environments.",
+    "It promotes a one-way communication from the organization to its publics.",
+    "It focuses on removing communication barriers between its business divisions."
+   ],
+   "question": "Which statement is true about an open systems model of public relations in an organization?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "business",
+   "correct": 3,
+   "distractor": 2,
+   "id": "573",
+   "options": [
+    "Sales promotions.",
+    "Press conference.",
+    "Product launches.",
+    "Exhibitions."
+   ],
+   "question": "These are events when groups of sellers meet collectively with the key purpose of attracting buyers:",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "other",
+   "correct": 3,
+   "distractor": 1,
+   "id": "5798",
+   "options": [
+    "prohibited the use of poll taxes in federal elections",
+    "granted African-Americans the right to vote",
+    "required states to provide bilingual ballots",
+    "suspended the use of literacy tests at voting centers"
+   ],
+   "question": "The Voting Rights Act of 1965",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "other",
+   "correct": 3,
+   "distractor": 0,
+   "id": "5871",
+   "options": [
+    "inspirational Protestant groups who revived religious ideas",
+    "the fall of feudalism and the rise of industrialism",
+    "new religious movements who rejected traditional forms of labour",
+    "Calvinists who engaged in ascetic practices to gain signs of salvation"
+   ],
+   "question": "Weber said that the 'spirit of capitalism' could be traced back to:",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "other",
+   "correct": 0,
+   "distractor": 1,
+   "id": "5943",
+   "options": [
+    "Technological advancements have to some extent rendered the battlefield gender-neutral. 'Virtual' warfare has resolved the historical tension between the citizen and the state security apparatus; if actual combat could be avoided then male and female soldiers could wage war on equal terms. However, technological advancement remains unequal and so the gender situation is different in different contexts, depending on development and security issues.",
+    "The technological capacity to wage war with minimal civilian costs has abolished the threat of physical and biological gender victimization. The contemporary gender divide is structured on 'soft' issues associated with socio-economic hardship.",
+    "Conflict in warfare and the gender divide between men and women is centred on the historical contract between the individual and the state. The 'right to fight' debate has equal meaning and saliency across the globe, and is universally applicable in all situations.",
+    "Nuclear armaments and the threat of mass destruction have rendered the battlefield gender neutral in terms of its destructive capabilities. Whilst historically conventional warfare was conducted on the battlefield in which women were particularly vulnerable to violence, and post-conflict sexual violence, these threats no longer exist."
+   ],
+   "question": "What problems has the post-Cold War security literature revealed on women, war, development, and security?",
+   "screening": {
+    "A": 0.8,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "health",
+   "correct": 2,
+   "distractor": 3,
+   "id": "6015",
+   "options": [
+    "can determine the patient's pain threshold.",
+    "can overestimate the intensity of the patient's pain.",
+    "do not possess an objective way of assessing pain.",
+    "underestimate the intensity of the patient's pain."
+   ],
+   "question": "The patient's self-report of pain is important because health care staff:",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "health",
+   "correct": 3,
+   "distractor": 0,
+   "id": "6061",
+   "options": [
+    "Alcohol",
+    "Lack of physical activity",
+    "Obesity",
+    "High dose ß-carotene supplements"
+   ],
+   "question": "Which of these factors increases the risk for lung cancer?\n",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "health",
+   "correct": 3,
+   "distractor": 1,
+   "id": "6284",
+   "options": [
+    "The patient may experience discomfort.",
+    "Using water may cause a urinary tract infection.",
+    "It may lead to kidney damage.",
+    "Using water may cause electrolyte imbalance."
+   ],
+   "question": "What is the risk if water is used for bladder washout in secondary care?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "health",
+   "correct": 2,
+   "distractor": 0,
+   "id": "6700",
+   "options": [
+    "The first approach is to discuss body image",
+    "Use of antipsychotic medication is first-line treatment",
+    "Fluoxetine is considered of benefit",
+    "The main treatment approach is diet control"
+   ],
+   "question": "It is correct to state that for the treatment of Bulimia Nervosa:\n ",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "health",
+   "correct": 1,
+   "distractor": 0,
+   "id": "6750",
+   "options": [
+    "Bacterial vaginosis",
+    "Candidiasis",
+    "Chlamydia trachomatis infection",
+    "Escherichia coli infection"
+   ],
+   "question": "A 19-year-old college student comes to the physician because of vaginal irritation and pain with urination for 5 days. Two weeks ago, she had streptococcal pharyngitis treated with amoxicillin. She has been sexually active with two partners over the past year; she uses condoms for contraception. Her last menstrual period was 1 week ago. Her temperature is 37.2°C (99°F), and blood pressure is 90/60 mm Hg. Pelvic examination shows erythema of the vulva and vagina and a thick white vaginal discharge. The pH of the discharge is 4. Which of the following is the most likely cause of these findings?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "health",
+   "correct": 0,
+   "distractor": 2,
+   "id": "6792",
+   "options": [
+    "90%",
+    "80%",
+    "1%",
+    "10%"
+   ],
+   "question": "A randomized controlled trial is conducted to assess the effectiveness of a new combination-drug antihypertensive therapy (Drug X) compared with a standard antihypertensive single-drug therapy. Study participants include 140 women (70%) and 60 men (30%) ages 30 to 60 years, with baseline blood pressure measurements of 150/95 mm Hg or higher. The investigators defined antihypertensive therapy as effective if the treatment resulted in a blood pressure measurement below 140/90 mm Hg. When designing the study, the investigators set the probability of wrongly finding that Drug X is more effective than the standard therapy as 1%; they set the probability of wrongly finding that the effectiveness of the two drugs is the same as 10%. Which of the following is the most accurate estimate of the statistical power in this study?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "economics",
+   "correct": 0,
+   "distractor": 2,
+   "id": "7058",
+   "options": [
+    "An increase in printing costs",
+    "A decrease in the demand for a substitute in production",
+    "Expectations of future shortages",
+    "An increase in the demand for a complement in production"
+   ],
+   "question": "Which of the following will shift the supply curve for textbooks to the left?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "economics",
+   "correct": 2,
+   "distractor": 1,
+   "id": "7169",
+   "options": [
+    "Store of value",
+    "Medium of exchange",
+    "Unit of account",
+    "Standard for deferred payment"
+   ],
+   "question": "Which function of money best defines $1.25 as the price of a 20-ounce bottle of pop?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "economics",
+   "correct": 1,
+   "distractor": 2,
+   "id": "7208",
+   "options": [
+    "i) Transactions purposes, ii) Transactions purposes, iii) Precautionary reasons",
+    "i) Transactions purposes, ii) Precautionary reasons, iii) Speculative purposes",
+    "i) Precautionary reasons, ii) Transactions purposes, iii) Speculative purposes",
+    "i) Precautionary reasons, ii) Transactions purposes, iii) Precautionary reasons"
+   ],
+   "question": "The three basic reasons for holding money are for a) trans-actions purposes, b) precautionary purposes and c) possible profit or speculation purposes. Given these three motives, indicate which might be most important for the following people; i ) a student on a small allowance from his parents ii) a financially conservative professor with young children to support iii) a \"wheeler-dealer\"",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "economics",
+   "correct": 2,
+   "distractor": 0,
+   "id": "7222",
+   "options": [
+    "As the demand for bonds increases the interest rate increases.",
+    "For a given money supply if nominal GDP increases the velocity of money decreases.",
+    "When demand for stocks and bonds increases the asset demand for money falls.",
+    "A macroeconomic recession increases the demand for loanable funds."
+   ],
+   "question": "Which of the following is true of money and financial markets?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "economics",
+   "correct": 1,
+   "distractor": 3,
+   "id": "7283",
+   "options": [
+    "the cost of initial unit of production",
+    "the additional cost of one more unit of production",
+    "the average cost of all units produced",
+    "the difference in cost between two levels of production"
+   ],
+   "question": "What is meant by the term marginal costs?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "economics",
+   "correct": 2,
+   "distractor": 3,
+   "id": "7636",
+   "options": [
+    "The equilibrium price level increases while the equilibrium quantity of output remains the same.",
+    "The equilibrium price level and quantity of output decrease.",
+    "The equilibrium price level increases while the equilibrium quantity of output decreases.",
+    "The equilibrium price level remains the same while the equilibrium quantity of output decreases."
+   ],
+   "question": "What will happen to the equilibrium price level and the equilibrium quantity of output if a major earthquake destroys much of the plant and equipment on the West Coast? Assume an upward sloping aggregate supply curve.",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "law",
+   "correct": 0,
+   "distractor": 2,
+   "id": "879",
+   "options": [
+    "The student's suspension did not constitute a denial of due process.",
+    "The student's suspension was a violation of his Fifth Amendment rights to due process.",
+    "The student's suspension deprived him of liberty and property without due process, as guaranteed by the Fourteenth Amendment.",
+    "The student's conduct was protected under the First Amendment's guarantee of freedom of speech."
+   ],
+   "question": "A high school junior was charged by the school administration with violating certain sections of the disciplinary code, specifically, he was charged with being disrespectful to a teacher by using profanity and with using abusive language to a fellow student. The principal, sent the student's parents a letter notifying them of the three-day suspension for the above-mentioned charges. The suspension was to take effect on February 1. The principal also included a copy of the disciplinary code in the letter. On January 19, the student and his mother met with the principal in his office to discuss the matter, and the student admitted that he used abusive language to a fellow student. On January 22, the student's parents received a letter informing them that his teacher had upheld the school administration's decision to suspend their son. They were then notified of a hearing on the recommended suspension to be held at the school. The parents did not attend this hearing, but were advised that the school board upheld the suspension, effective February 1. Which of the following most accurately summarizes the applicable rule of constitutional law with respect to the student's suspension?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  }
+ ],
+ "source": "TIGER-Lab/MMLU-Pro test"
+}

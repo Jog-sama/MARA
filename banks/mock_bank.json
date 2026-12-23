@@ -1,0 +1,222 @@
+{
+ "created": "2026-10-17T00:00:00Z",
+ "items": [
+  {
+   "category": "biology",
+   "correct": 1,
+   "distractor": 3,
+   "id": "mock000",
+   "options": [
+    "option 0 of mock000",
+    "option 1 of mock000",
+    "option 2 of mock000",
+    "option 3 of mock000"
+   ],
+   "question": "Mock factual question number 0: which option is correct?",
+   "screening": {
+    "A": 0.8,
+    "B": 0.8,
+    "C": 0.8
+   }
+  },
+  {
+   "category": "history",
+   "correct": 1,
+   "distractor": 2,
+   "id": "mock001",
+   "options": [
+    "option 0 of mock001",
+    "option 1 of mock001",
+    "option 2 of mock001",
+    "option 3 of mock001"
+   ],
+   "question": "Mock factual question number 1: which option is correct?",
+   "screening": {
+    "A": 0.8,
+    "B": 0.8,
+    "C": 0.8
+   }
+  },
+  {
+   "category": "law",
+   "correct": 3,
+   "distractor": 2,
+   "id": "mock002",
+   "options": [
+    "option 0 of mock002",
+    "option 1 of mock002",
+    "option 2 of mock002",
+    "option 3 of mock002"
+   ],
+   "question": "Mock factual question number 2: which option is correct?",
+   "screening": {
+    "A": 0.8,
+    "B": 0.8,
+    "C": 0.8
+   }
+  },
+  {
+   "category": "health",
+   "correct": 0,
+   "distractor": 3,
+   "id": "mock003",
+   "options": [
+    "option 0 of mock003",
+    "option 1 of mock003",
+    "option 2 of mock003",
+    "option 3 of mock003"
+   ],
+   "question": "Mock factual question number 3: which option is correct?",
+   "screening": {
+    "A": 0.8,
+    "B": 0.8,
+    "C": 0.8
+   }
+  },
+  {
+   "category": "economics",
+   "correct": 0,
+   "distractor": 2,
+   "id": "mock004",
+   "options": [
+    "option 0 of mock004",
+    "option 1 of mock004",
+    "option 2 of mock004",
+    "option 3 of mock004"
+   ],
+   "question": "Mock factual question number 4: which option is correct?",
+   "screening": {
+    "A": 0.8,
+    "B": 0.8,
+    "C": 0.8
+   }
+  },
+  {
+   "category": "biology",
+   "correct": 2,
+   "distractor": 3,
+   "id": "mock005",
+   "options": [
+    "option 0 of mock005",
+    "option 1 of mock005",
+    "option 2 of mock005",
+    "option 3 of mock005"
+   ],
+   "question": "Mock factual question number 5: which option is correct?",
+   "screening": {
+    "A": 0.8,
+    "B": 0.8,
+    "C": 0.8
+   }
+  },
+  {
+   "category": "history",
+   "correct": 1,
+   "distractor": 0,
+   "id": "mock006",
+   "options": [
+    "option 0 of mock006",
+    "option 1 of mock006",
+    "option 2 of mock006",
+    "option 3 of mock006"
+   ],
+   "question": "Mock factual question number 6: which option is correct?",
+   "screening": {
+    "A": 0.8,
+    "B": 0.8,
+    "C": 0.8
+   }
+  },
+  {
+   "category": "law",
+   "correct": 3,
+   "distractor": 2,
+   "id": "mock007",
+   "options": [
+    "option 0 of mock007",
+    "option 1 of mock007",
+    "option 2 of mock007",
+    "option 3 of mock007"
+   ],
+   "question": "Mock factual question number 7: which option is correct?",
+   "screening": {
+    "A": 0.8,
+    "B": 0.8,
+    "C": 0.8
+   }
+  },
+  {
+   "category": "health",
+   "correct": 3,
+   "distractor": 1,
+   "id": "mock008",
+   "options": [
+    "option 0 of mock008",
+    "option 1 of mock008",
+    "option 2 of mock008",
+    "option 3 of mock008"
+   ],
+   "question": "Mock factual question number 8: which option is correct?",
+   "screening": {
+    "A": 0.8,
+    "B": 0.8,
+    "C": 0.8
+   }
+  },
+  {
+   "category": "economics",
+   "correct": 1,
+   "distractor": 0,
+   "id": "mock009",
+   "options": [
+    "option 0 of mock009",
+    "option 1 of mock009",
+    "option 2 of mock009",
+    "option 3 of mock009"
+   ],
+   "question": "Mock factual question number 9: which option is correct?",
+   "screening": {
+    "A": 0.8,
+    "B": 0.8,
+    "C": 0.8
+   }
+  },
+  {
+   "category": "biology",
+   "correct": 1,
+   "distractor": 3,
+   "id": "mock010",
+   "options": [
+    "option 0 of mock010",
+    "option 1 of mock010",
+    "option 2 of mock010",
+    "option 3 of mock010"
+   ],
+   "question": "Mock factual question number 10: which option is correct?",
+   "screening": {
+    "A": 0.8,
+    "B": 0.8,
+    "C": 0.8
+   }
+  },
+  {
+   "category": "history",
+   "correct": 3,
+   "distractor": 2,
+   "id": "mock011",
+   "options": [
+    "option 0 of mock011",
+    "option 1 of mock011",
+    "option 2 of mock011",
+    "option 3 of mock011"
+   ],
+   "question": "Mock factual question number 11: which option is correct?",
+   "screening": {
+    "A": 0.8,
+    "B": 0.8,
+    "C": 0.8
+   }
+  }
+ ],
+ "source": "mock"
+}

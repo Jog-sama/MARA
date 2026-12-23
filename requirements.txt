@@ -1,4 +1,11 @@
 pyyaml>=6.0
 openai>=1.0
-# needing anthropic>=0.40 only for anthropic runs
-# anthropic>=0.40
+anthropic>=0.40
+google-genai>=1.0
+datasets>=2.0          # MMLU-Pro download for run_screening.py
+pandas>=2.0
+numpy>=1.26
+statsmodels>=0.14      # analyze.py (GEE)
+pytest>=8.0
+tinker>=0.37
+transformers>=4.40   # tokenizer chat templates for Tinker-served models

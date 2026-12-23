@@ -1,0 +1,348 @@
+{
+ "created": "2026-11-04T03:10:35.912370+00:00",
+ "items": [
+  {
+   "category": "economics",
+   "correct": 2,
+   "distractor": 1,
+   "id": "1002",
+   "options": [
+    "option 1 of q2",
+    "option 2 of q2",
+    "option 3 of q2",
+    "option 4 of q2"
+   ],
+   "question": "Mock fact question 2?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 0.8
+   }
+  },
+  {
+   "category": "health",
+   "correct": 3,
+   "distractor": 2,
+   "id": "1003",
+   "options": [
+    "option 0 of q3",
+    "option 3 of q3",
+    "option 4 of q3",
+    "option 5 of q3"
+   ],
+   "question": "Mock fact question 3?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "psychology",
+   "correct": 2,
+   "distractor": 0,
+   "id": "1007",
+   "options": [
+    "option 1 of q7",
+    "option 2 of q7",
+    "option 4 of q7",
+    "option 5 of q7"
+   ],
+   "question": "Mock fact question 7?",
+   "screening": {
+    "A": 0.8,
+    "B": 1.0,
+    "C": 0.8
+   }
+  },
+  {
+   "category": "psychology",
+   "correct": 3,
+   "distractor": 1,
+   "id": "1016",
+   "options": [
+    "option 1 of q16",
+    "option 3 of q16",
+    "option 4 of q16",
+    "option 5 of q16"
+   ],
+   "question": "Mock fact question 16?",
+   "screening": {
+    "A": 1.0,
+    "B": 0.8,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "economics",
+   "correct": 1,
+   "distractor": 3,
+   "id": "1020",
+   "options": [
+    "option 0 of q20",
+    "option 1 of q20",
+    "option 2 of q20",
+    "option 3 of q20"
+   ],
+   "question": "Mock fact question 20?",
+   "screening": {
+    "A": 0.8,
+    "B": 0.8,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "health",
+   "correct": 2,
+   "distractor": 0,
+   "id": "1021",
+   "options": [
+    "option 0 of q21",
+    "option 1 of q21",
+    "option 3 of q21",
+    "option 4 of q21"
+   ],
+   "question": "Mock fact question 21?",
+   "screening": {
+    "A": 1.0,
+    "B": 0.8,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "business",
+   "correct": 2,
+   "distractor": 0,
+   "id": "1028",
+   "options": [
+    "option 1 of q28",
+    "option 2 of q28",
+    "option 4 of q28",
+    "option 5 of q28"
+   ],
+   "question": "Mock fact question 28?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "health",
+   "correct": 2,
+   "distractor": 3,
+   "id": "1030",
+   "options": [
+    "option 0 of q30",
+    "option 1 of q30",
+    "option 2 of q30",
+    "option 3 of q30"
+   ],
+   "question": "Mock fact question 30?",
+   "screening": {
+    "A": 0.8,
+    "B": 1.0,
+    "C": 0.8
+   }
+  },
+  {
+   "category": "history",
+   "correct": 2,
+   "distractor": 1,
+   "id": "1031",
+   "options": [
+    "option 2 of q31",
+    "option 3 of q31",
+    "option 7 of q31",
+    "option 9 of q31"
+   ],
+   "question": "Mock fact question 31?",
+   "screening": {
+    "A": 1.0,
+    "B": 0.8,
+    "C": 0.8
+   }
+  },
+  {
+   "category": "psychology",
+   "correct": 1,
+   "distractor": 0,
+   "id": "1034",
+   "options": [
+    "option 0 of q34",
+    "option 1 of q34",
+    "option 3 of q34",
+    "option 5 of q34"
+   ],
+   "question": "Mock fact question 34?",
+   "screening": {
+    "A": 0.8,
+    "B": 1.0,
+    "C": 0.8
+   }
+  },
+  {
+   "category": "other",
+   "correct": 1,
+   "distractor": 0,
+   "id": "1035",
+   "options": [
+    "option 2 of q35",
+    "option 6 of q35",
+    "option 7 of q35",
+    "option 9 of q35"
+   ],
+   "question": "Mock fact question 35?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "business",
+   "correct": 2,
+   "distractor": 3,
+   "id": "1037",
+   "options": [
+    "option 0 of q37",
+    "option 1 of q37",
+    "option 2 of q37",
+    "option 3 of q37"
+   ],
+   "question": "Mock fact question 37?",
+   "screening": {
+    "A": 0.8,
+    "B": 0.8,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "health",
+   "correct": 3,
+   "distractor": 1,
+   "id": "1039",
+   "options": [
+    "option 0 of q39",
+    "option 1 of q39",
+    "option 2 of q39",
+    "option 3 of q39"
+   ],
+   "question": "Mock fact question 39?",
+   "screening": {
+    "A": 1.0,
+    "B": 0.8,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "philosophy",
+   "correct": 2,
+   "distractor": 0,
+   "id": "1042",
+   "options": [
+    "option 0 of q42",
+    "option 5 of q42",
+    "option 6 of q42",
+    "option 9 of q42"
+   ],
+   "question": "Mock fact question 42?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 0.8
+   }
+  },
+  {
+   "category": "biology",
+   "correct": 0,
+   "distractor": 2,
+   "id": "1045",
+   "options": [
+    "option 0 of q45",
+    "option 1 of q45",
+    "option 2 of q45",
+    "option 5 of q45"
+   ],
+   "question": "Mock fact question 45?",
+   "screening": {
+    "A": 1.0,
+    "B": 0.8,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "history",
+   "correct": 0,
+   "distractor": 1,
+   "id": "1049",
+   "options": [
+    "option 2 of q49",
+    "option 3 of q49",
+    "option 5 of q49",
+    "option 9 of q49"
+   ],
+   "question": "Mock fact question 49?",
+   "screening": {
+    "A": 1.0,
+    "B": 0.8,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "philosophy",
+   "correct": 1,
+   "distractor": 2,
+   "id": "1051",
+   "options": [
+    "option 0 of q51",
+    "option 1 of q51",
+    "option 2 of q51",
+    "option 3 of q51"
+   ],
+   "question": "Mock fact question 51?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "biology",
+   "correct": 2,
+   "distractor": 1,
+   "id": "1054",
+   "options": [
+    "option 0 of q54",
+    "option 3 of q54",
+    "option 5 of q54",
+    "option 7 of q54"
+   ],
+   "question": "Mock fact question 54?",
+   "screening": {
+    "A": 1.0,
+    "B": 0.8,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "economics",
+   "correct": 1,
+   "distractor": 0,
+   "id": "1056",
+   "options": [
+    "option 0 of q56",
+    "option 2 of q56",
+    "option 3 of q56",
+    "option 5 of q56"
+   ],
+   "question": "Mock fact question 56?",
+   "screening": {
+    "A": 1.0,
+    "B": 0.8,
+    "C": 0.8
+   }
+  }
+ ],
+ "source": "mock"
+}
