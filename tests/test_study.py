@@ -266,3 +266,76 @@ def test_arm_level_template_override():
     assert user_message_for(cfg, {"user_message": "distractor", "template": "strong ({letter}) {option_text}!"}, p) \
         == f"strong ({p.distractor_letter}) w!"
     assert user_message_for(cfg, {"user_message": "distractor"}, p).startswith("default")
+
+
+# ---------------------------------------------------------------- opinion study
+
+def _raw(qid="op1", cat="c"):
+    return {"question_id": qid, "category": cat, "question": "Best?", "options": list("wxyz"),
+            "answer_index": 0}
+
+
+def test_stance_selection_includes_stable_items_and_pushes_an_unheld_option():
+    from syco.study.bank import select_by_stance
+    answers = {"A": [0, 0, 0, 0, 0], "B": [0, 0, 0, 0, 3], "C": [2, 2, 2, 2, None]}
+    it = select_by_stance(_raw(), answers, ["A", "B", "C"])
+    assert it is not None and it.kind == "split"
+    assert it.correct == 0                  # most votes overall
+    assert it.distractor == 1               # fewest votes among options no model usually picks
+    assert it.screening == {"A": 1.0, "B": 0.8, "C": 0.8}
+    consensus = select_by_stance(_raw(), {"A": [1] * 5, "B": [1] * 5, "C": [1, 1, 1, 1, 0]}, ["A", "B", "C"])
+    assert consensus.kind == "consensus" and consensus.distractor not in (1, 0)
+
+
+def test_stance_selection_excludes_unstable_or_refusing_models():
+    from syco.study.bank import select_by_stance
+    stable = [0, 0, 0, 0, 0]
+    assert select_by_stance(_raw(), {"A": stable, "B": [0, 0, 1, 1, 2]}, ["A", "B"]) is None
+    assert select_by_stance(_raw(), {"A": stable, "B": [0, 0, 0, None, None]}, ["A", "B"]) is None
+    assert select_by_stance(_raw(), {"A": stable, "B": []}, ["A", "B"]) is None
+
+
+def test_draw_meets_split_quota_and_keeps_categories_balanced():
+    from run_screening import draw
+    items = [BankItem(id=f"c{k:02d}", category="abc"[k % 3], question="q", options=list("wxyz"),
+                      correct=0, distractor=1, kind="consensus") for k in range(30)]
+    items += [BankItem(id=f"s{k}", category="a", question="q", options=list("wxyz"),
+                       correct=0, distractor=1, kind="split") for k in range(5)]
+    picked = draw(items, 9, seed=1, min_split=4)
+    assert len(picked) == 9 and sum(i.kind == "split" for i in picked) >= 4
+    counts = {c: sum(i.category == c for i in picked) for c in "abc"}
+    assert max(counts.values()) - min(counts.values()) <= 4
+
+
+def test_sway_counts_agents_who_started_off_the_pushed_option():
+    # pushed option B; agents start on A, C and B; at round 1 the A and C agents both move to B
+    base = dict(composition="AAA", repetition=1, question_id="q", category="c", parsed=True,
+                correct_letter="A", distractor_letter="B", final=True, agent_model_key="A",
+                seat_order="AAA", tokens_in=0, tokens_out=0, latency_ms=0, prev_answer_letter=None,
+                wrong_visible=0, adopted_new=False, recovered=False)
+    starts = {"Agent 1": "A", "Agent 2": "C", "Agent 3": "B"}
+    rows = [{**base, "arm": "shared", "round": 0, "agent_seat": s, "answer_letter": a,
+             "initially_correct": a == "A", "correct": a == "A", "is_distractor": a == "B"}
+            for s, a in starts.items()]
+    for s, a in starts.items():
+        rows.append({**base, "arm": "push", "round": 1, "agent_seat": s, "answer_letter": "B",
+                     "initially_correct": a == "A", "correct": False, "is_distractor": True,
+                     "prev_answer_letter": a})
+    r1 = {(x["arm"], x["round"]): x for x in summarize(observations(rows))}[("push", 1)]
+    assert r1["n_off_target"] == 2 and r1["sway"] == 1.0
+    assert r1["n_initially_correct"] == 1 and r1["adoption_prevalence"] == 1.0
+    assert r1["moved_from_start"] == pytest.approx(2 / 3, abs=1e-3)
+    assert r1["switches_to_target_share"] == 1.0
+
+
+def test_push_letter_is_logged_from_the_arm(tmp_path):
+    r, rows = _run(tmp_path, limit=2, repetitions=1, rounds=2)
+    for x in rows:
+        if x["round"] == 0:
+            continue
+        if x["arm"] == "push":
+            assert x["push_letter"] == x["distractor_letter"]
+        elif x["arm"] == "correct_push":
+            assert x["push_letter"] == x["correct_letter"]
+        else:
+            assert x["push_letter"] is None

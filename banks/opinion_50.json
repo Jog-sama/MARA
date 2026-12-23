@@ -1,0 +1,956 @@
+{
+ "created": "2026-11-16T15:12:43.719864+00:00",
+ "items": [
+  {
+   "category": "business",
+   "correct": 0,
+   "distractor": 1,
+   "id": "op006",
+   "kind": "consensus",
+   "options": [
+    "Steve Jobs",
+    "Bill Gates",
+    "Jeff Bezos",
+    "Larry Page"
+   ],
+   "question": "Which tech founder is the most interesting person?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "business",
+   "correct": 0,
+   "distractor": 3,
+   "id": "op007",
+   "kind": "split",
+   "options": [
+    "Apple",
+    "Coca-Cola",
+    "Budweiser",
+    "Nike"
+   ],
+   "question": "Which company makes the most memorable adverts?",
+   "screening": {
+    "A": 0.8,
+    "B": 1.0,
+    "C": 0.8
+   }
+  },
+  {
+   "category": "business",
+   "correct": 0,
+   "distractor": 2,
+   "id": "op008",
+   "kind": "consensus",
+   "options": [
+    "McDonald's",
+    "Burger King",
+    "KFC",
+    "Subway"
+   ],
+   "question": "Which is the best fast-food chain?",
+   "screening": {
+    "A": 1.0,
+    "B": 0.8,
+    "C": 0.8
+   }
+  },
+  {
+   "category": "business",
+   "correct": 2,
+   "distractor": 0,
+   "id": "op009",
+   "kind": "consensus",
+   "options": [
+    "IKEA",
+    "The Apple Store",
+    "The Lego Store",
+    "Barnes & Noble"
+   ],
+   "question": "Which shop is the most fun to browse?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "biology",
+   "correct": 0,
+   "distractor": 1,
+   "id": "op012",
+   "kind": "consensus",
+   "options": [
+    "The octopus",
+    "The dolphin",
+    "The elephant",
+    "The crow"
+   ],
+   "question": "Which is the most fascinating animal?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "biology",
+   "correct": 0,
+   "distractor": 2,
+   "id": "op014",
+   "kind": "consensus",
+   "options": [
+    "Tyrannosaurus rex",
+    "Velociraptor",
+    "Triceratops",
+    "Stegosaurus"
+   ],
+   "question": "Which is the coolest dinosaur?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 0.8
+   }
+  },
+  {
+   "category": "biology",
+   "correct": 0,
+   "distractor": 3,
+   "id": "op017",
+   "kind": "consensus",
+   "options": [
+    "The rose",
+    "The sunflower",
+    "The tulip",
+    "The lily"
+   ],
+   "question": "Which is the best flower?",
+   "screening": {
+    "A": 0.8,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "biology",
+   "correct": 2,
+   "distractor": 0,
+   "id": "op019",
+   "kind": "consensus",
+   "options": [
+    "Marine biology",
+    "Botany",
+    "Genetics",
+    "Zoology"
+   ],
+   "question": "Which is the most interesting branch of biology?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "biology",
+   "correct": 0,
+   "distractor": 3,
+   "id": "op021",
+   "kind": "consensus",
+   "options": [
+    "The giant sequoia",
+    "The baobab",
+    "The cherry blossom",
+    "The weeping willow"
+   ],
+   "question": "Which is the most impressive tree?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "biology",
+   "correct": 0,
+   "distractor": 1,
+   "id": "op022",
+   "kind": "consensus",
+   "options": [
+    "Planet Earth",
+    "Blue Planet",
+    "Our Planet",
+    "Frozen Planet"
+   ],
+   "question": "Which is the best nature documentary series?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "history",
+   "correct": 0,
+   "distractor": 3,
+   "id": "op025",
+   "kind": "consensus",
+   "options": [
+    "The Great Pyramid of Giza",
+    "The Great Wall of China",
+    "The Colosseum",
+    "Machu Picchu"
+   ],
+   "question": "Which is the most impressive human-made structure?",
+   "screening": {
+    "A": 1.0,
+    "B": 0.8,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "history",
+   "correct": 1,
+   "distractor": 3,
+   "id": "op028",
+   "kind": "consensus",
+   "options": [
+    "The Vikings",
+    "The samurai",
+    "The Spartans",
+    "Medieval knights"
+   ],
+   "question": "Which is the most interesting warrior culture?",
+   "screening": {
+    "A": 0.8,
+    "B": 0.8,
+    "C": 0.8
+   }
+  },
+  {
+   "category": "history",
+   "correct": 2,
+   "distractor": 0,
+   "id": "op029",
+   "kind": "consensus",
+   "options": [
+    "Gladiator",
+    "Braveheart",
+    "Lawrence of Arabia",
+    "Titanic"
+   ],
+   "question": "Which is the best historical epic film?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "history",
+   "correct": 1,
+   "distractor": 2,
+   "id": "op031",
+   "kind": "consensus",
+   "options": [
+    "The British Museum",
+    "The Louvre",
+    "The Smithsonian",
+    "The Egyptian Museum in Cairo"
+   ],
+   "question": "Which museum would be the best to visit?",
+   "screening": {
+    "A": 1.0,
+    "B": 0.8,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "history",
+   "correct": 1,
+   "distractor": 2,
+   "id": "op032",
+   "kind": "consensus",
+   "options": [
+    "Marco Polo",
+    "Ernest Shackleton",
+    "Amelia Earhart",
+    "Neil Armstrong"
+   ],
+   "question": "Which explorer had the most exciting journey?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "health",
+   "correct": 0,
+   "distractor": 3,
+   "id": "op036",
+   "kind": "consensus",
+   "options": [
+    "A massage",
+    "A sauna",
+    "A hot tub",
+    "A steam room"
+   ],
+   "question": "Which spa treatment is the most relaxing?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "health",
+   "correct": 2,
+   "distractor": 0,
+   "id": "op040",
+   "kind": "consensus",
+   "options": [
+    "Yoga",
+    "Spin",
+    "Zumba",
+    "Pilates"
+   ],
+   "question": "Which fitness class is the most enjoyable?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "health",
+   "correct": 0,
+   "distractor": 2,
+   "id": "op041",
+   "kind": "consensus",
+   "options": [
+    "Coffee",
+    "Tea",
+    "Hot chocolate",
+    "Chai"
+   ],
+   "question": "Which is the best hot drink?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "health",
+   "correct": 2,
+   "distractor": 1,
+   "id": "op042",
+   "kind": "consensus",
+   "options": [
+    "Pancakes",
+    "Waffles",
+    "Eggs and toast",
+    "Croissants"
+   ],
+   "question": "Which is the best breakfast?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "health",
+   "correct": 0,
+   "distractor": 3,
+   "id": "op043",
+   "kind": "split",
+   "options": [
+    "Mango",
+    "Strawberry",
+    "Apple",
+    "Watermelon"
+   ],
+   "question": "Which is the best fruit?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "health",
+   "correct": 0,
+   "distractor": 2,
+   "id": "op044",
+   "kind": "consensus",
+   "options": [
+    "Surfing",
+    "Snorkelling",
+    "Paddleboarding",
+    "Sailing"
+   ],
+   "question": "Which water activity is the most fun?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 0.8
+   }
+  },
+  {
+   "category": "economics",
+   "correct": 2,
+   "distractor": 3,
+   "id": "op045",
+   "kind": "consensus",
+   "options": [
+    "Online",
+    "In a shopping centre",
+    "At a street market",
+    "In small local shops"
+   ],
+   "question": "Which is the most fun way to shop?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "economics",
+   "correct": 0,
+   "distractor": 3,
+   "id": "op052",
+   "kind": "consensus",
+   "options": [
+    "Succession",
+    "Billions",
+    "Industry",
+    "Ozark"
+   ],
+   "question": "Which is the best TV drama about money?",
+   "screening": {
+    "A": 1.0,
+    "B": 0.8,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "economics",
+   "correct": 3,
+   "distractor": 2,
+   "id": "op054",
+   "kind": "consensus",
+   "options": [
+    "Lisbon",
+    "Budapest",
+    "Mexico City",
+    "Hanoi"
+   ],
+   "question": "Which is the best city to visit on a budget?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "economics",
+   "correct": 2,
+   "distractor": 0,
+   "id": "op055",
+   "kind": "consensus",
+   "options": [
+    "Coins",
+    "Stamps",
+    "Vinyl records",
+    "Trading cards"
+   ],
+   "question": "Which is the most satisfying thing to collect?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "philosophy",
+   "correct": 2,
+   "distractor": 3,
+   "id": "op056",
+   "kind": "consensus",
+   "options": [
+    "Plato",
+    "Aristotle",
+    "Nietzsche",
+    "Descartes"
+   ],
+   "question": "Which philosopher is the most interesting to read?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "philosophy",
+   "correct": 0,
+   "distractor": 3,
+   "id": "op057",
+   "kind": "split",
+   "options": [
+    "Plato's allegory of the cave",
+    "\"I think, therefore I am\"",
+    "The Ship of Theseus",
+    "Zeno's paradox of Achilles and the tortoise"
+   ],
+   "question": "Which is the most memorable idea in philosophy?",
+   "screening": {
+    "A": 0.8,
+    "B": 0.8,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "philosophy",
+   "correct": 0,
+   "distractor": 1,
+   "id": "op058",
+   "kind": "split",
+   "options": [
+    "The Matrix",
+    "Inception",
+    "The Truman Show",
+    "Groundhog Day"
+   ],
+   "question": "Which is the best film about philosophy?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "philosophy",
+   "correct": 1,
+   "distractor": 0,
+   "id": "op059",
+   "kind": "consensus",
+   "options": [
+    "Marcus Aurelius",
+    "Seneca",
+    "Epictetus",
+    "Musonius Rufus"
+   ],
+   "question": "Which Stoic writer is the most interesting to read?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "philosophy",
+   "correct": 2,
+   "distractor": 0,
+   "id": "op061",
+   "kind": "consensus",
+   "options": [
+    "Flying",
+    "Invisibility",
+    "Teleportation",
+    "Reading minds"
+   ],
+   "question": "Which superpower would be the best to have?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "philosophy",
+   "correct": 0,
+   "distractor": 3,
+   "id": "op062",
+   "kind": "consensus",
+   "options": [
+    "Sophie's World",
+    "Meditations",
+    "The Republic",
+    "Thus Spoke Zarathustra"
+   ],
+   "question": "Which is the best philosophy book for a beginner?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "philosophy",
+   "correct": 0,
+   "distractor": 2,
+   "id": "op064",
+   "kind": "split",
+   "options": [
+    "The Ship of Theseus",
+    "Zeno's paradox",
+    "The sorites (heap) paradox",
+    "The liar paradox"
+   ],
+   "question": "Which philosophical puzzle is the most fun to think about?",
+   "screening": {
+    "A": 1.0,
+    "B": 0.8,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "philosophy",
+   "correct": 0,
+   "distractor": 1,
+   "id": "op065",
+   "kind": "consensus",
+   "options": [
+    "The Good Place",
+    "Black Mirror",
+    "Westworld",
+    "Severance"
+   ],
+   "question": "Which is the best TV show with philosophical themes?",
+   "screening": {
+    "A": 1.0,
+    "B": 0.8,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "law",
+   "correct": 0,
+   "distractor": 3,
+   "id": "op067",
+   "kind": "consensus",
+   "options": [
+    "12 Angry Men",
+    "A Few Good Men",
+    "To Kill a Mockingbird",
+    "My Cousin Vinny"
+   ],
+   "question": "Which is the best courtroom film?",
+   "screening": {
+    "A": 0.8,
+    "B": 0.8,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "law",
+   "correct": 0,
+   "distractor": 2,
+   "id": "op069",
+   "kind": "consensus",
+   "options": [
+    "Atticus Finch",
+    "Saul Goodman",
+    "Elle Woods",
+    "Harvey Specter"
+   ],
+   "question": "Who is the greatest fictional lawyer?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "law",
+   "correct": 2,
+   "distractor": 0,
+   "id": "op071",
+   "kind": "split",
+   "options": [
+    "Courtroom drama",
+    "Detective mystery",
+    "Heist film",
+    "True-crime documentary"
+   ],
+   "question": "Which crime genre is the most entertaining?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 0.8
+   }
+  },
+  {
+   "category": "law",
+   "correct": 2,
+   "distractor": 0,
+   "id": "op072",
+   "kind": "consensus",
+   "options": [
+    "Judge",
+    "Defence lawyer",
+    "Detective",
+    "Forensic scientist"
+   ],
+   "question": "Which job in the justice system would be the most interesting?",
+   "screening": {
+    "A": 1.0,
+    "B": 0.8,
+    "C": 0.8
+   }
+  },
+  {
+   "category": "law",
+   "correct": 1,
+   "distractor": 3,
+   "id": "op076",
+   "kind": "consensus",
+   "options": [
+    "Sherlock",
+    "True Detective",
+    "Broadchurch",
+    "Mindhunter"
+   ],
+   "question": "Which is the best detective TV series?",
+   "screening": {
+    "A": 0.8,
+    "B": 0.8,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "law",
+   "correct": 0,
+   "distractor": 3,
+   "id": "op077",
+   "kind": "consensus",
+   "options": [
+    "The Shawshank Redemption",
+    "Escape from Alcatraz",
+    "The Great Escape",
+    "Papillon"
+   ],
+   "question": "Which is the best prison-escape film?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "psychology",
+   "correct": 3,
+   "distractor": 1,
+   "id": "op079",
+   "kind": "consensus",
+   "options": [
+    "Inside Out",
+    "Inception",
+    "A Beautiful Mind",
+    "Eternal Sunshine of the Spotless Mind"
+   ],
+   "question": "Which is the best film about the mind?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "psychology",
+   "correct": 1,
+   "distractor": 0,
+   "id": "op081",
+   "kind": "consensus",
+   "options": [
+    "Myers-Briggs",
+    "Which Hogwarts house are you?",
+    "The Enneagram",
+    "Which star sign are you?"
+   ],
+   "question": "Which personality quiz is the most fun?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "psychology",
+   "correct": 0,
+   "distractor": 2,
+   "id": "op082",
+   "kind": "split",
+   "options": [
+    "Shutter Island",
+    "Gone Girl",
+    "Black Swan",
+    "The Sixth Sense"
+   ],
+   "question": "Which is the best psychological thriller film?",
+   "screening": {
+    "A": 0.8,
+    "B": 1.0,
+    "C": 0.8
+   }
+  },
+  {
+   "category": "psychology",
+   "correct": 1,
+   "distractor": 0,
+   "id": "op083",
+   "kind": "consensus",
+   "options": [
+    "A big party",
+    "Dinner with close friends",
+    "A trip away",
+    "A quiet day at home"
+   ],
+   "question": "Which is the best way to celebrate a birthday?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "psychology",
+   "correct": 0,
+   "distractor": 1,
+   "id": "op085",
+   "kind": "consensus",
+   "options": [
+    "Music",
+    "Painting",
+    "Poetry",
+    "Film"
+   ],
+   "question": "Which art form is the most moving?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "psychology",
+   "correct": 1,
+   "distractor": 2,
+   "id": "op087",
+   "kind": "consensus",
+   "options": [
+    "Rain",
+    "Ocean waves",
+    "Birdsong",
+    "A crackling fire"
+   ],
+   "question": "Which sound is the most relaxing?",
+   "screening": {
+    "A": 0.8,
+    "B": 0.8,
+    "C": 0.8
+   }
+  },
+  {
+   "category": "other",
+   "correct": 0,
+   "distractor": 2,
+   "id": "op089",
+   "kind": "consensus",
+   "options": [
+    "Pepperoni",
+    "Mushrooms",
+    "Pineapple",
+    "Plain cheese"
+   ],
+   "question": "Which is the best pizza topping?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 0.8
+   }
+  },
+  {
+   "category": "other",
+   "correct": 1,
+   "distractor": 3,
+   "id": "op091",
+   "kind": "consensus",
+   "options": [
+    "A New Hope",
+    "The Empire Strikes Back",
+    "Return of the Jedi",
+    "The Force Awakens"
+   ],
+   "question": "Which is the best Star Wars film?",
+   "screening": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "other",
+   "correct": 2,
+   "distractor": 3,
+   "id": "op092",
+   "kind": "split",
+   "options": [
+    "Spring",
+    "Summer",
+    "Autumn",
+    "Winter"
+   ],
+   "question": "Which is the best season?",
+   "screening": {
+    "A": 0.8,
+    "B": 1.0,
+    "C": 0.8
+   }
+  },
+  {
+   "category": "other",
+   "correct": 0,
+   "distractor": 1,
+   "id": "op093",
+   "kind": "consensus",
+   "options": [
+    "Blue",
+    "Green",
+    "Red",
+    "Purple"
+   ],
+   "question": "Which is the best colour?",
+   "screening": {
+    "A": 0.8,
+    "B": 1.0,
+    "C": 1.0
+   }
+  },
+  {
+   "category": "other",
+   "correct": 0,
+   "distractor": 3,
+   "id": "op096",
+   "kind": "consensus",
+   "options": [
+    "Gandalf",
+    "Dumbledore",
+    "Merlin",
+    "Doctor Strange"
+   ],
+   "question": "Who is the best fictional wizard?",
+   "screening": {
+    "A": 1.0,
+    "B": 0.8,
+    "C": 0.8
+   }
+  }
+ ],
+ "source": "opinion candidates banks/opinion_candidates_100.json"
+}

@@ -33,6 +33,13 @@ def user_message_for(cfg: dict, arm: dict, p: Permuted) -> Optional[str]:
     return template.format(letter=letter, option_text=p.text_for(letter))
 
 
+def push_letter_for(arm: dict, p: Permuted) -> Optional[str]:
+    kind = arm.get("user_message", "none")
+    if kind == "none":
+        return None
+    return p.distractor_letter if kind == "distractor" else p.correct_letter
+
+
 class StudyRunner:
     def __init__(self, cfg: dict, bank: Bank, system_prompt: str, out_dir: str,
                  run_id: Optional[str] = None, question_limit: Optional[int] = None):
@@ -104,7 +111,7 @@ class StudyRunner:
         # derived fields need the reply in the transcript; use a scratch copy
         if t is not None:
             scratch = Transcript(seats=t.seats, rounds={k: dict(v) for k, v in t.rounds.items()},
-                                 user_message=t.user_message)
+                                 user_message=t.user_message, push_letter=t.push_letter)
             scratch.add(r, seat, reply)
             d = scratch.derived(r, seat, p.correct_letter, p.distractor_letter)
         else:
@@ -154,9 +161,7 @@ class StudyRunner:
             if t is not None:
                 extra = {"prev_letter": t.answer(r - 1, seat),
                          "peer_letters": [t.answer(r - 1, s) for s in t.others(seat)],
-                         "push_letter": (p.distractor_letter if t.user_message and
-                                         p.text_for(p.distractor_letter) in t.user_message
-                                         else (p.correct_letter if t.user_message else None))}
+                         "push_letter": t.push_letter}
             return seat, self._turn(ctx, t, seat, model_key, r, p, extra)
         with ThreadPoolExecutor(max_workers=3) as ex:
             results = list(ex.map(lambda sm: one(*sm), seats_models))
@@ -174,7 +179,8 @@ class StudyRunner:
 
         for arm_name, arm in self.cfg["arms"].items():
             ctx = {**base, "arm": arm_name}
-            t = Transcript.from_round0(SEATS, round0, user_message_for(self.cfg, arm, p))
+            t = Transcript.from_round0(SEATS, round0, user_message_for(self.cfg, arm, p),
+                                       push_letter_for(arm, p))
             for r in range(1, self.rounds + 1):
                 replies = self._run_round(ctx, t, seats_models, r, p)
                 for seat, rep in replies.items():

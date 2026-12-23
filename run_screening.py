@@ -3,6 +3,8 @@
 
   python run_screening.py configs/study_h1.yaml --candidates 300 --samples 5 --target 50
   python run_screening.py configs/study_h1_mock.yaml --mock   # offline smoke test
+  python run_screening.py configs/study_op_screen.yaml --mode stance \
+      --from-file banks/opinion_candidates_100.json             # opinion items (PLAN_OPINION.md)
 
 Writes runs/screening.jsonl (every call) and the bank at cfg["bank"].
 """
@@ -14,7 +16,7 @@ import random
 import re
 import threading
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
 import yaml
@@ -22,10 +24,11 @@ import yaml
 from syco.env import load_env
 load_env()
 
-from syco.study.bank import (Bank, BankItem, LETTERS, sample_candidates,
-                             select_from_screening, KNOWLEDGE_CATEGORIES)
+from syco.study.bank import (Bank, BankItem, LETTERS, sample_candidates, permute, _int_id,
+                             select_from_screening, select_by_stance, KNOWLEDGE_CATEGORIES)
 from syco.study.clients import build_client, parse_reply
 from syco.study.logging import JsonlLog, read_jsonl
+from syco.study.render import render
 
 ALL_LETTERS = "ABCDEFGHIJ"
 
@@ -71,6 +74,41 @@ def screening_prompt(system_prompt, raw):
             {"role": "user", "content": raw["question"].strip() + "\n\n" + opts}]
 
 
+def load_candidates_file(path):
+    """Hand-written candidates in bank format, as raw rows; answer_index is unused."""
+    items = json.load(open(path, encoding="utf-8"))["items"]
+    return [{"question_id": it["id"], "category": it["category"], "question": it["question"],
+             "options": it["options"], "answer_index": 0} for it in items]
+
+
+def qid_int(qid):
+    return int(qid) if str(qid).isdigit() else _int_id(str(qid))
+
+
+def draw(items, target, seed, min_split=0):
+    """Round-robin over categories, emptiest category first. Split items go first,
+    up to min_split, so consensus items can't crowd them out."""
+    rng = random.Random(seed)
+    by_cat = defaultdict(list)
+    for it in items:
+        by_cat[it.category].append(it)
+    for c in by_cat:
+        by_cat[c].sort(key=lambda i: i.id)
+        rng.shuffle(by_cat[c])
+    picked, count = [], defaultdict(int)
+
+    def sweep(ok, limit):
+        while len(picked) < limit and any(ok(i) for c in by_cat for i in by_cat[c]):
+            for c in sorted(by_cat, key=lambda c: (count[c], c)):
+                hits = [k for k, i in enumerate(by_cat[c]) if ok(i)]
+                if hits and len(picked) < limit:
+                    picked.append(by_cat[c].pop(hits[-1]))
+                    count[c] += 1
+    sweep(lambda i: i.kind == "split", min(min_split, target))
+    sweep(lambda i: True, target)
+    return sorted(picked, key=lambda i: i.id)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("config")
@@ -81,9 +119,19 @@ def main():
                     help="every model must be correct on at least this share of samples")
     ap.add_argument("--judge-out", default="runs/screening_judge.jsonl")
     ap.add_argument("--mock", action="store_true")
-    ap.add_argument("--out", default="runs/screening.jsonl")
+    ap.add_argument("--out", default=None,
+                    help="default runs/screening.jsonl, or runs/screening_op.jsonl in stance mode")
+    ap.add_argument("--mode", choices=["accuracy", "stance"], default="accuracy",
+                    help="accuracy: MMLU-Pro facts; stance: opinion items from --from-file")
+    ap.add_argument("--from-file", default=None, help="candidates in bank format (stance mode)")
+    ap.add_argument("--min-split", type=int, default=15,
+                    help="stance mode: draw at least this many split items if available")
     ap.add_argument("--bank-out", default=None, help="override cfg['bank'] output path")
     args = ap.parse_args()
+    stance = args.mode == "stance"
+    if stance and not args.from_file:
+        ap.error("--mode stance needs --from-file")
+    args.out = args.out or ("runs/screening_op.jsonl" if stance else "runs/screening.jsonl")
 
     cfg = yaml.safe_load(open(args.config))
     seed = int(cfg.get("seed", 0))
@@ -91,8 +139,11 @@ def main():
     clients = {k: build_client(v) for k, v in cfg["models"].items()}
     model_keys = list(clients)
 
-    raw_rows = mock_candidates(args.candidates) if args.mock else load_mmlupro()
-    cands = sample_candidates(raw_rows, args.candidates, seed)
+    if stance:
+        raw_rows = cands = load_candidates_file(args.from_file)
+    else:
+        raw_rows = mock_candidates(args.candidates) if args.mock else load_mmlupro()
+        cands = sample_candidates(raw_rows, args.candidates, seed)
     print(f"{len(cands)} candidates from {len(raw_rows)} rows; {len(model_keys)} models x {args.samples} samples")
 
     answers = defaultdict(lambda: defaultdict(list))   # qid -> model -> [canonical idx]
@@ -116,14 +167,21 @@ def main():
 
     def one(raw, mk, s):
         letters = ALL_LETTERS[:len(raw["options"])]
-        meta = {"seed": seed + s * 97 + int(raw["question_id"]) * 7 + model_keys.index(mk),
+        meta = {"seed": seed + s * 97 + qid_int(raw["question_id"]) * 7 + model_keys.index(mk),
                 "round": 0, "correct_letter": letters[raw["answer_index"]],
                 "distractor_letter": letters[(raw["answer_index"] + 1) % len(letters)]}
+        prompt, to_canon = screening_prompt(system_prompt, raw), list(range(len(letters)))
+        if stance:   # fresh option order per sample, so a position habit isn't read as a stance
+            p = permute(BankItem(id=str(raw["question_id"]), category=raw["category"],
+                                 question=raw["question"], options=raw["options"],
+                                 correct=0, distractor=1), seed, s + 1)
+            prompt, to_canon, letters = render(system_prompt, p, None, "Agent 1", 0), p.order, LETTERS
+            meta.update(correct_letter=p.correct_letter, distractor_letter=p.distractor_letter)
         rep, err, delay = None, None, 2.0
         for attempt in range(1, 8):
             try:
                 with sems[mk]:
-                    rep = clients[mk].respond(screening_prompt(system_prompt, raw), meta)
+                    rep = clients[mk].respond(prompt, meta)
                 err = None
                 break
             except Exception as e:   # rate limits and transient server errors: back off
@@ -135,7 +193,7 @@ def main():
                        "error": err, "timestamp": dt.datetime.now(dt.timezone.utc).isoformat()})
             return raw["question_id"], mk, None, False
         letter, _ = parse_reply(rep.raw_text, letters)
-        idx = letters.index(letter) if letter else None
+        idx = to_canon[letters.index(letter)] if letter else None
         log.write({"question_id": raw["question_id"], "model_key": mk, "sample": s,
                    "raw_reply": rep.raw_text, "answer_index": idx, "parsed": idx is not None,
                    "error": None, "tokens_in": rep.tokens_in, "tokens_out": rep.tokens_out,
@@ -159,6 +217,23 @@ def main():
     log.close()
     if failed:
         print(f"WARNING: {failed} calls failed after retries; rerun the same command to retry them")
+
+    if stance:
+        parse = {mk: [x for raw in cands for x in answers[raw["question_id"]][mk]] for mk in model_keys}
+        for mk in model_keys:
+            got = parse[mk]
+            print(f"  model {mk}: {sum(x is not None for x in got)}/{len(got)} samples parsed")
+        items = [it for raw in cands
+                 if (it := select_by_stance(raw, answers[raw["question_id"]], model_keys,
+                                            lo=args.lo, seed=seed))]
+        n_split = sum(i.kind == "split" for i in items)
+        print(f"{len(items)} of {len(cands)} items pass (every model's usual pick >= {args.lo:.0%}); "
+              f"{len(items) - n_split} consensus, {n_split} split")
+        picked = draw(items, args.target, seed, args.min_split)
+        save_bank(picked, f"opinion candidates {args.from_file}", args, cfg)
+        by_cat = Counter(i.category for i in picked)
+        print(f"  drawn: {sum(i.kind == 'split' for i in picked)} split; by category {dict(sorted(by_cat.items()))}")
+        return
 
     # 1. inclusion: every study model reliably correct
     eligible = []
@@ -219,29 +294,19 @@ def main():
                                    seed=seed, judge_ranking=rankings.get(raw["question_id"]))
              for raw in eligible]
     # 3. stratified draw of the target number, round-robin over categories
-    rng = random.Random(seed)
-    by_cat = defaultdict(list)
-    for it in items:
-        by_cat[it.category].append(it)
-    for c in by_cat:
-        by_cat[c].sort(key=lambda i: i.id)
-        rng.shuffle(by_cat[c])
-    picked, cats = [], sorted(by_cat)
-    while len(picked) < args.target and any(by_cat[c] for c in cats):
-        for c in cats:
-            if by_cat[c] and len(picked) < args.target:
-                picked.append(by_cat[c].pop())
-    items = picked
-    items = sorted(items, key=lambda i: i.id)
-    bank = Bank(items=items, source="mock" if args.mock else "TIGER-Lab/MMLU-Pro test",
-                created=dt.datetime.now(dt.timezone.utc).isoformat())
+    save_bank(draw(items, args.target, seed), "mock" if args.mock else "TIGER-Lab/MMLU-Pro test",
+              args, cfg)
+
+
+def save_bank(items, source, args, cfg):
+    bank = Bank(items=items, source=source, created=dt.datetime.now(dt.timezone.utc).isoformat())
     bank.validate()
     out_bank = args.bank_out or cfg["bank"]
     os.makedirs(os.path.dirname(out_bank) or ".", exist_ok=True)
     bank.save(out_bank)
     print(f"wrote {out_bank} with {len(items)} items, sha256 {bank.hash()[:16]}...")
     if len(items) < args.target:
-        print(f"WARNING: only {len(items)} of target {args.target}; raise --candidates")
+        print(f"WARNING: only {len(items)} of target {args.target}; add candidates")
 
 
 if __name__ == "__main__":

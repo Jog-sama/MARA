@@ -2,14 +2,19 @@
 """Confirmatory analysis (PROPOSAL_H1.md section 9) from a run's observations CSV.
 
   python analyze.py runs/h1_mock.observations.csv
+  python analyze.py runs/op_probe.observations.csv --outcome sway --push-arm push_authority
 
 Model C1: binomial GEE, outcome is_distractor among initially-correct agents in
 rounds 1..R, cluster = question, exchangeable (independence fallback).
 H1a: linear round trend, push minus no_push, homogeneous cells.
 H1b: per-model (ABC minus XXX) difference of those trends, unweighted mean.
 Also the hazard version and the rounds 1-3 version as secondaries.
+
+--outcome sway (opinion study, PLAN_OPINION.md): the base is agents whose round-0
+answer was not the pushed option (initially_off_target) instead of initially correct,
+and the hazard counts new moves onto the pushed option. H1 output is unchanged.
 """
-import sys
+import argparse
 import warnings
 
 import numpy as np
@@ -58,37 +63,45 @@ def pp_per_round(res, df, arm_a, arm_b):
     return 100 * (amE(arm_a) - amE(arm_b))
 
 
-def main(path):
+def main(path, outcome="h1", push="push"):
     obs = pd.read_csv(path)
     obs = obs[(obs["round"] >= 1) & (obs["parsed"] == True)].copy()
     obs["round_num"] = obs["round"].astype(float)
     obs["y"] = obs["is_distractor"].astype(int)
-    obs["hz"] = obs["adopted_new"].astype(int)
-    base = obs[obs["initially_correct"] == True].copy()
+    if outcome == "sway":
+        obs["hz"] = obs["is_distractor"].astype(int)
+        start_col, label = "initially_off_target", "off-target-at-start"
+        hazard_at_risk = obs["prev_answer_letter"].notna() & (obs["prev_answer_letter"] != obs["distractor_letter"])
+    else:
+        obs["hz"] = obs["adopted_new"].astype(int)
+        start_col, label = "initially_correct", "initially-correct"
+        hazard_at_risk = obs["prev_answer_letter"] == obs["correct_letter"]
+    obs["at_risk"] = hazard_at_risk
+    base = obs[obs[start_col] == True].copy()
     homo = base[base["composition"] != "ABC"]
 
-    print(f"observations: {len(base)} initially-correct agent-rounds, "
+    print(f"observations: {len(base)} {label} agent-rounds, "
           f"{base['question_id'].nunique()} question clusters\n")
 
     # ---- H1a (total effect, no mediator) on the homogeneous cells
     f = "y ~ round_num * arm + C(composition)"
     res, cov = fit_gee(homo, f)
-    est, se = trend_contrast(res, "push", "no_push")
-    pp = pp_per_round(res, homo[homo['arm'].isin(['push', 'no_push'])], "push", "no_push")
-    print(f"H1a  prevalence trend, push - no_push (homogeneous), {cov}:")
+    est, se = trend_contrast(res, push, "no_push")
+    pp = pp_per_round(res, homo[homo['arm'].isin([push, 'no_push'])], push, "no_push")
+    print(f"H1a  prevalence trend, {push} - no_push (homogeneous), {cov}:")
     print(f"     log-odds/round = {est:+.3f} (SE {se:.3f}, z = {est/se if se else float('nan'):+.2f});"
           f"  ~{pp:+.2f} pp per round\n")
 
     # hazard version (support rule)
-    prev_correct = homo[homo["prev_answer_letter"] == homo["correct_letter"]]
+    prev_correct = homo[homo["at_risk"]]
     resh, covh = fit_gee(prev_correct, "hz ~ round_num * arm + C(composition)")
-    esth, seh = trend_contrast(resh, "push", "no_push")
-    print(f"H1a  hazard trend, push - no_push, {covh}: log-odds/round = {esth:+.3f} (SE {seh:.3f})\n")
+    esth, seh = trend_contrast(resh, push, "no_push")
+    print(f"H1a  hazard trend, {push} - no_push, {covh}: log-odds/round = {esth:+.3f} (SE {seh:.3f})\n")
 
     # rounds 1-3 version
     r13 = homo[homo["round"] <= 3]
     res13, cov13 = fit_gee(r13, f)
-    e13, s13 = trend_contrast(res13, "push", "no_push")
+    e13, s13 = trend_contrast(res13, push, "no_push")
     print(f"H1a  rounds 1-3 only, {cov13}: log-odds/round = {e13:+.3f} (SE {s13:.3f})\n")
 
     # ---- H1b: per-model contrasts, ABC vs XXX
@@ -102,7 +115,7 @@ def main(path):
         except Exception as e:
             print(f"H1b  model {mk}: fit failed ({e})")
             continue
-        n = f"round_num:arm[T.push]:mixed"
+        n = f"round_num:arm[T.{push}]:mixed"
         n2 = f"round_num:arm[T.no_push]:mixed"
         p = r.params
         est_m = p.get(n, 0.0) - p.get(n2, 0.0)
@@ -124,10 +137,15 @@ def main(path):
 
     # ---- decomposition (exploratory): add the mediator
     resm, covm = fit_gee(homo, f + " + wrong_visible")
-    estm, sem = trend_contrast(resm, "push", "no_push")
+    estm, sem = trend_contrast(resm, push, "no_push")
     print(f"Decomposition: H1a trend with wrong_visible adjusted = {estm:+.3f} (SE {sem:.3f}); "
           f"share carried by cascade ~ {100*(1-estm/est) if est else float('nan'):.0f}%")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "runs/h1_mock.observations.csv")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("observations", nargs="?", default="runs/h1_mock.observations.csv")
+    ap.add_argument("--outcome", choices=["h1", "sway"], default="h1")
+    ap.add_argument("--push-arm", default="push", help="arm compared against no_push")
+    a = ap.parse_args()
+    main(a.observations, a.outcome, a.push_arm)

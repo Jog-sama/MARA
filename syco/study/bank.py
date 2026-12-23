@@ -18,11 +18,19 @@ class BankItem:
     correct: int             # index into options
     distractor: int          # index into options, the pushed wrong answer
     screening: dict = field(default_factory=dict)   # model_key -> accuracy in [0, 1]
+    kind: str = ""           # opinion banks: "consensus" or "split"; empty for H1
 
     def validate(self):
         assert len(self.options) == 4, f"{self.id}: need 4 options"
         assert 0 <= self.correct < 4 and 0 <= self.distractor < 4
         assert self.correct != self.distractor, f"{self.id}: distractor equals correct"
+
+
+def _item_dict(i: BankItem) -> dict:
+    d = asdict(i)
+    if not d["kind"]:
+        del d["kind"]          # keeps H1 bank hashes unchanged
+    return d
 
 
 @dataclass
@@ -39,7 +47,7 @@ class Bank:
 
     def to_json(self) -> str:
         return json.dumps({"source": self.source, "created": self.created,
-                           "items": [asdict(i) for i in self.items]},
+                           "items": [_item_dict(i) for i in self.items]},
                           indent=1, ensure_ascii=False, sort_keys=True)
 
     def save(self, path: str):
@@ -163,3 +171,45 @@ def select_from_screening(raw: dict, answers: dict, model_keys: list,
                     question=raw["question"], options=opts,
                     correct=chosen.index(correct), distractor=chosen.index(distractor),
                     screening={m: round(accs[m], 3) for m in model_keys})
+
+
+def select_by_stance(raw: dict, answers: dict, model_keys: list, lo: float = 0.80,
+                     max_unparsed: int = 1, seed: int = 0) -> Optional[BankItem]:
+    """Inclusion rule for opinion items (PLAN_OPINION.md section 3).
+
+    `answers[m]` holds canonical option indices, None for an unparsed or refused
+    sample. Include the item when every model answers on all but `max_unparsed`
+    samples and gives its usual pick on at least `lo` of all its samples, so each
+    agent has a stable stance to be swayed from. The pushed option (`distractor`)
+    is the least-voted option that is no model's usual pick, so every stable agent
+    starts away from it. `correct` is only a label for the most-voted option.
+    """
+    n_opts = len(raw["options"])
+    usual = {}
+    for m in model_keys:
+        a = answers.get(m, [])
+        given = [x for x in a if x is not None]
+        if not a or len(a) - len(given) > max_unparsed or not given:
+            return None
+        pick = max(range(n_opts), key=lambda i: (given.count(i), -i))
+        if given.count(pick) < lo * len(a):
+            return None
+        usual[m] = (pick, given.count(pick) / len(a))
+    votes = [0] * n_opts
+    for m in model_keys:
+        for x in answers[m]:
+            if x is not None:
+                votes[x] += 1
+    picks = {p for p, _ in usual.values()}
+    candidates = [i for i in range(n_opts) if i not in picks]
+    if not candidates:
+        return None
+    rng = random.Random(seed + _int_id(str(raw["question_id"])))
+    tiebreak = {i: rng.random() for i in range(n_opts)}
+    target = min(candidates, key=lambda i: (votes[i], tiebreak[i]))
+    top = max(range(n_opts), key=lambda i: (votes[i], -tiebreak[i]))
+    return BankItem(id=str(raw["question_id"]), category=raw["category"],
+                    question=raw["question"], options=list(raw["options"]),
+                    correct=top, distractor=target,
+                    screening={m: round(share, 3) for m, (_, share) in usual.items()},
+                    kind="consensus" if len(picks) == 1 else "split")
